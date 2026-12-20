@@ -1,0 +1,17 @@
+flowchart TD
+    A["1. Identitas run dan versi tool<br/>capture_versions.py"] --> B["2. Identitas hardware<br/>preflight.py + capture_efuse.py"]
+    B --> C["3. Build dan arsip<br/>build_evidence.py"]
+    C --> D["4. Flash dan boot<br/>Script sesuai skenario + capture_serial.py"]
+    D --> E["5. Akuisisi raw flash<br/>acquire_flash.py"]
+    E --> F["6. Analisis dump<br/>analyze_dump.py"]
+    F --> G["7. Ringkasan eksperimen<br/>compare_results.py"]
+    E -.-> H["Forensik lanjutan<br/>Ekstraksi app, NVS, credential"]
+    E -.-> I["Metrik durasi dari log run<br/>compile_timing_metrics.py"]
+    classDef setup fill:#e6f0ff,stroke:#4173b6,color:#102b4f
+    classDef device fill:#fff0d9,stroke:#b7791f,color:#512c00
+    classDef result fill:#e4f6ec,stroke:#38855d,color:#16442d
+    classDef optional fill:#f1edfc,stroke:#8765bb,color:#38245d
+    class A,B,C setup
+    class D,E device
+    class F,G result
+    class H,I optional
